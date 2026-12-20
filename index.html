@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DARKCORESQUAD — сообщество разработчиков</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="config.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div id="sky" aria-hidden="true"><canvas></canvas></div>
+<header>
+<a href="#home" class="brand" aria-label="На главную"><img src="mark.svg" alt="">DARKCORESQUAD</a>
+<nav><a href="#home">Главная</a><a href="#about">О нас</a><a href="#catalog">Каталог</a></nav>
+<button id="winter" aria-label="Снег" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 2v20M9 4l3 3 3-3M9 20l3-3 3 3M3 7l18 10M3 17 21 7M3 10l4-1-1-4M18 19l-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1"/></svg></button>
+<button id="theme" aria-label="Светлая тема" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+<button id="menu" aria-label="Меню" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+<div id="dropdown" hidden><a href="#home">Главная</a><a href="#about">О нас</a><a href="#catalog">Каталог</a><button class="telegram">Telegram ↗</button></div>
+</header>
+<main>
+<section id="home">
+<div class="orbit" aria-hidden="true"><i></i><i></i></div>
+<div class="hero-title">
+<div class="emblem" aria-hidden="true">
+<video src="winter.mp4" poster="winter.webp" muted loop playsinline preload="none" disablepictureinpicture></video>
+</div>
+<div class="label"><b></b>DARKCORE SQUAD // COMMUNITY</div>
+<h1 aria-label="DARKCORESQUAD">DARKCORE<span>SQUAD</span></h1>
+</div>
+<strong>пентест</strong>
+<p>Сообщество и каталог материалов для разработчиков и исследователей безопасности. Инструменты, файлы и обсуждения — в Telegram и в каталоге.</p>
+<small>❄ &nbsp; ЗИМНЯЯ ОБНОВА</small>
+<div class="actions">
+<button class="telegram primary">Войти в Telegram <svg viewBox="0 0 24 24"><path d="M2 10 22 2l-7 20-5-8-8-4ZM10 14 22 2"/></svg></button>
+<a href="#catalog">Смотреть каталог <span>→</span></a>
+<button disabled>Discord <small>СКОРО</small></button>
+</div>
+</section>
+<div class="strip" aria-hidden="true"></div>
+<section id="about">
+<div><aside>О СООБЩЕСТВЕ</aside><h2>О нас</h2>
+<p>Основные обсуждения проходят в Telegram. В каталоге собраны файлы, инструменты и заметки участников.</p>
+<h3>DARKCORESQUAD — сообщество разработчиков и исследователей безопасности. Здесь мы делимся инструментами, разбираем проекты и помогаем друг другу.</h3>
+<p>В Telegram можно задать вопрос, собрать команду или показать свою работу. В каталоге можно посмотреть описание каждого файла и скачать его без регистрации.</p>
+<aside>DARKCORE SQUAD / COMMUNITY</aside></div>
+<div class="features">
+<article><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2q0-5 7-5t7 5v2M16 3q7 4 0 8m2 3q5 1 4 7"/></svg><div><h3>Участники</h3>Разработчики и исследователи, которые отвечают на вопросы и делятся опытом.</div></article>
+<article><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><div><h3>Каталог</h3>Файлы, инструменты и материалы с описаниями.</div></article>
+<article><svg viewBox="0 0 24 24"><path d="m12 2 3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/></svg><div><h3>Проекты</h3>Работы участников, код, исследования и графика.</div></article>
+</div>
+</section>
+<section id="catalog"><aside>КАТАЛОГ</aside><h2>Каталог</h2>
+<button id="all" aria-expanded="false">Весь каталог　→</button>
+<input hidden type="search" placeholder="Поиск по каталогу" aria-label="Поиск по каталогу">
+<div id="files"></div></section>
+</main>
+<footer>DARKCORESQUAD <a href="#home">Наверх ↑</a></footer>
+<button id="chat" aria-label="Помощь"><svg viewBox="0 0 24 24"><path d="M6 19 2 21l1.5-5C-3 1 22-1 22 12q-1 11-16 7Z"/></svg></button>
+<dialog><button id="close" aria-label="Закрыть">×</button><div id="content"></div></dialog>
+</body></html>

@@ -1,0 +1,5 @@
+.dark-grid {
+  background: linear-gradient(#ffffff12 1px, transparent 1px),
+              linear-gradient(90deg, #ffffff12 1px, transparent 1px), #070707;
+  background-size: 80px 80px;
+}

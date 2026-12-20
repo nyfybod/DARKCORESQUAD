@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каталог — DARKCORESQUAD</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="config.js"></script>
+<script defer src="app.js"></script>
+<script defer src="catalog.js"></script>
+</head>
+<body id="top" data-page="catalog">
+<main>
+<section id="catalog">
+  <aside>DARKCORE / ФАЙЛЫ</aside>
+  <div class="row"><h1>Каталог</h1><span id="count" role="status"></span></div>
+  <div class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input id="query" type="search" placeholder="Поиск по названию, описанию или тегу" aria-label="Поиск по каталогу">
+  </div>
+  <div id="filters" class="tags" aria-label="Фильтр по тегу"></div>
+  <div id="files"></div>
+</section>
+</main>
+</body>
+</html>

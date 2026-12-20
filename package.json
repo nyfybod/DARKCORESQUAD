@@ -1,0 +1,7 @@
+{
+  "name":"darkcoresquad",
+  "version":"2.0.0",
+  "private":true,
+  "engines":{"node":">=24"},
+  "scripts":{"start":"node server.mjs","check":"node --check server.mjs && node --check materials.mjs && node --check app.js && node --check catalog.js && node materials.mjs"}
+}

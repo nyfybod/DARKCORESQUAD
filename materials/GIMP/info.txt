@@ -1,0 +1,4 @@
+hashtag = TOOLS
+description = Графический редактор с поддержкой слоёв и масок. На официальной странице доступны версии для Windows, macOS и Linux.
+pass = 
+link = https://www.gimp.org/downloads/

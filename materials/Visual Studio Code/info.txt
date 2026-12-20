@@ -1,0 +1,4 @@
+hashtag = TOOLS
+description = Редактор кода для Windows, Linux и macOS. Версии для разных систем и архитектур доступны на странице Microsoft.
+pass = 
+link = https://code.visualstudio.com/download

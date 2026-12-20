@@ -1,0 +1,4 @@
+hashtag = TOOLS
+description = Подключи grid.css к странице и добавь элементу класс dark-grid. Размер ячейки можно поменять через background-size.
+pass = 
+link = grid.css

@@ -1,0 +1,4 @@
+hashtag = OTHER
+description = Набор эмблем DARKCORESQUAD для оформления профиля. В архив входят хромированная эмблема WebP и одноцветный векторный знак SVG.
+pass = darkcore-art
+link = DARKCORE.zip

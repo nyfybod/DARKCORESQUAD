@@ -1,0 +1,126 @@
+{
+  "items": [
+    {
+      "id": "cmV2aWV3Lm1k",
+      "title": "review.md",
+      "tag": "OTHER",
+      "description": "Краткая памятка для проверки адаптивности, доступности, ссылок и защиты данных. Отмечай выполненные пункты в редакторе Markdown.",
+      "photos": [],
+      "guide": false,
+      "link": "review.md",
+      "pass": "",
+      "local": true,
+      "size": 708
+    },
+    {
+      "id": "Z3JpZC5jc3M",
+      "title": "grid.css",
+      "tag": "TOOLS",
+      "description": "Подключи grid.css к странице и добавь элементу класс dark-grid. Размер ячейки можно поменять через background-size.",
+      "photos": [],
+      "guide": false,
+      "link": "grid.css",
+      "pass": "",
+      "local": true,
+      "size": 187
+    },
+    {
+      "id": "bWFyay5zdmc",
+      "title": "mark.svg",
+      "tag": "OTHER",
+      "description": "Белый знак без фона в формате SVG. Меняй размер без потери качества или задай цвет через атрибут fill в векторном редакторе.",
+      "photos": [
+        "mark.svg"
+      ],
+      "guide": false,
+      "link": "mark.svg",
+      "pass": "",
+      "local": true,
+      "size": 846
+    },
+    {
+      "id": "Y29yZS53ZWJw",
+      "title": "core.webp",
+      "tag": "OTHER",
+      "description": "Изображение 2000 × 1100 пикселей в формате WebP. Подойдёт для обложек, аватарок и оформления проекта. На тёмном фоне хорошо видны отражения на гранях.",
+      "photos": [
+        "core.webp"
+      ],
+      "guide": false,
+      "link": "core.webp",
+      "pass": "",
+      "local": true,
+      "size": 201480
+    },
+    {
+      "id": "R0lNUA",
+      "title": "GIMP",
+      "tag": "TOOLS",
+      "description": "Графический редактор с поддержкой слоёв и масок. На официальной странице доступны версии для Windows, macOS и Linux.",
+      "photos": [],
+      "guide": false,
+      "link": "https://www.gimp.org/downloads/",
+      "pass": "",
+      "local": false,
+      "size": null
+    },
+    {
+      "id": "0JfQsNGJ0LjRgtCwINC-0YIg0YHRgtC40LvQtdGA0L7Qsg",
+      "title": "Защита от стилеров",
+      "tag": "STEALER",
+      "description": "Что делать при подозрении на кражу учётных данных.\n\nС чистого устройства заверши активные сеансы, смени пароль почты, проверь способы восстановления и включи двухфакторную защиту. Отзови ключи доступа и проверь историю входов. До проверки системы не авторизуйся на заражённом устройстве.",
+      "photos": [],
+      "guide": true,
+      "link": "",
+      "pass": "",
+      "local": false,
+      "size": null
+    },
+    {
+      "id": "0JrQsNC6INGA0LDRgdC_0L7Qt9C90LDRgtGMIFJBVA",
+      "title": "Как распознать RAT",
+      "tag": "RAT",
+      "description": "Признаки несанкционированного удалённого доступа.\n\nЕсли без твоего участия двигается указатель мыши или открываются программы, отключи устройство от сети. Зафиксируй время и признаки инцидента. На рабочем устройстве свяжись с администратором. Проверь систему доверенным антивирусом и меняй пароли только с чистого устройства.",
+      "photos": [],
+      "guide": true,
+      "link": "",
+      "pass": "",
+      "local": false,
+      "size": null
+    },
+    {
+      "id": "VmlzdWFsIFN0dWRpbyBDb2Rl",
+      "title": "Visual Studio Code",
+      "tag": "TOOLS",
+      "description": "Редактор кода для Windows, Linux и macOS. Версии для разных систем и архитектур доступны на странице Microsoft.",
+      "photos": [],
+      "guide": false,
+      "link": "https://code.visualstudio.com/download",
+      "pass": "",
+      "local": false,
+      "size": null
+    },
+    {
+      "id": "REFSS0NPUkUuemlw",
+      "title": "DARKCORE.zip",
+      "tag": "OTHER",
+      "description": "Набор эмблем DARKCORESQUAD для оформления профиля. В архив входят хромированная эмблема WebP и одноцветный векторный знак SVG.",
+      "photos": [
+        "core.webp",
+        "winter.webp",
+        "mark.svg"
+      ],
+      "guide": false,
+      "link": "DARKCORE.zip",
+      "pass": "darkcore-art",
+      "local": true,
+      "size": 200690
+    }
+  ],
+  "categories": [
+    "RAT",
+    "STEALER",
+    "TOOLS",
+    "OTHER"
+  ]
+}

@@ -205,6 +205,7 @@ function setGuideOptions(item,body) {
       /^https:\/\/learn\.microsoft\.com\/(?:[a-z]{2}-[a-z]{2}\/)?(?:defender|security|windows\/security|entra)\/[a-z0-9_/-]+$/i,
       /^https:\/\/(?:cheatsheetseries\.owasp\.org\/cheatsheets\/[a-zA-Z0-9_-]+\.html|owasp\.org\/www-project-[a-zA-Z0-9_-]+\/?)$/,
       /^https:\/\/www\.cisa\.gov\/(?:news-events|resources-tools)\/[a-z0-9/-]+$/,
+      /^https:\/\/(?:www\.)?mediafire\.com\/file\/[a-zA-Z0-9]+\/[a-zA-Z0-9_-]+(?:\/file)?$/i,
       /^https:\/\/csrc\.nist\.gov\/(?:pubs|glossary)\/[a-zA-Z0-9_/-]+$/,
       /^https:\/\/(?:www\.)?mega\.nz\/(?:file|folder)\/[a-zA-Z0-9_-]+$/i,
       /^https:\/\/(?:www\.)?mega\.nz\/#![a-zA-Z0-9_-]+$/i

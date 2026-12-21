@@ -20,7 +20,7 @@ for(const {item,images} of records) {
     const bytes=readFileSync(file);
     if (createHash('sha256').update(bytes).digest('hex')!==digest) throw Error('Unexpected guide contents');
 
-    Object.assign(item,{link:file,size:bytes.length,local:true,pass:'read-safety'});
+    Object.assign(item,{link:file,size:bytes.length,local:true,pass:'darkcoresquad.vercel.app'});
   }
   if(item.local){
     item.downloadName=item.link;

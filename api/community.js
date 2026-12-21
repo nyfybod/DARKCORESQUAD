@@ -200,16 +200,9 @@ function setGuideOptions(item,body) {
   requireThat(typeof raw==='string' && raw.length<=600,400,'Проверь ссылку на документацию.');
   const url=raw.trim();
   if(url) {
-    const allowed=[
-      /^https:\/\/attack\.mitre\.org\/(?:techniques|mitigations|tactics|software|groups|datasources)\/[a-zA-Z0-9/-]+$/,
-      /^https:\/\/learn\.microsoft\.com\/(?:[a-z]{2}-[a-z]{2}\/)?(?:defender|security|windows\/security|entra)\/[a-z0-9_/-]+$/i,
-      /^https:\/\/(?:cheatsheetseries\.owasp\.org\/cheatsheets\/[a-zA-Z0-9_-]+\.html|owasp\.org\/www-project-[a-zA-Z0-9_-]+\/?)$/,
-      /^https:\/\/www\.cisa\.gov\/(?:news-events|resources-tools)\/[a-z0-9/-]+$/,
-      /^https:\/\/csrc\.nist\.gov\/(?:pubs|glossary)\/[a-zA-Z0-9_/-]+$/
-    ];
-    requireThat(!/[\s\\]/.test(url) && allowed.some(re=>re.test(url.split('#')[0])) &&
-      /^[-a-zA-Z0-9_:.]*$/.test(url.includes('#')?url.slice(url.indexOf('#')+1):''),
-      400,'Укажи прямую HTTPS-ссылку на статью из поддерживаемого раздела без параметров.');
+    requireThat(/^https:\/\/[^\s\\]+$/i.test(url) &&
+      !/^(?:javascript|data|vbscript):/i.test(url),
+      400,'Укажи корректную HTTPS-ссылку.');
   }
   item.documentation=url;
   item.includeGuide=item.guide && (body.includeGuide??item.includeGuide)===true;

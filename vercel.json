@@ -1,0 +1,16 @@
+{
+  "framework":null,
+  "buildCommand":"npm run build",
+  "outputDirectory":"public",
+  "functions":{"api/community.js":{"includeFiles":"bundle/**","maxDuration":30}},
+  "rewrites":[
+    {"source":"/auth/discord/callback","destination":"/api/community?op=callback"},
+    {"source":"/auth/discord","destination":"/api/community?op=discord"},
+    {"source":"/api/:op(me|catalog|discussion|reaction|comment|delete|logout|publish|image|media|text|download|edit|remove|manage|users|ban)","destination":"/api/community?op=:op"}
+  ],
+  "headers":[{"source":"/(.*)","headers":[
+    {"key":"X-Content-Type-Options","value":"nosniff"},
+    {"key":"Referrer-Policy","value":"no-referrer"},
+    {"key":"Content-Security-Policy","value":"default-src 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'; form-action 'self'; img-src 'self' blob: https://cdn.discordapp.com; style-src 'self' 'unsafe-inline'"}
+  ]}]
+}

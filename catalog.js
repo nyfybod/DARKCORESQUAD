@@ -8,7 +8,7 @@ const icons = {
 function art(item) {
   const box=element('div','art');
   if (item.photos.length) {
-    const img=element('img',item.photos[0].startsWith('/media/')?'photo':'');
+    const img=element('img',/^(?:\/?media\/|\/api\/media)/.test(item.photos[0])?'photo':'');
     img.src=item.photos[0];
     img.alt=item.title;
     img.loading='lazy';
@@ -23,7 +23,7 @@ function card(item) {
   const link=element('a','card');
   link.href='file.html?id='+item.id;
   const tag=element('span','type','#'+item.tag);
-  link.append(art(item),tag,element('h3','',item.title),element('p','excerpt',item.description),
+  link.append(art(item),tag,element('h3','',item.title),element('p','excerpt',item.summary || item.description),
     element('span','open',item.guide?'Читать памятку  ↗':'Открыть  ↗'));
   return link;
 }
@@ -51,7 +51,7 @@ function catalog(items,categories) {
     const text=query.value.trim().toLowerCase();
     for (const button of $('#filters').children) button.setAttribute('aria-pressed',button.dataset.tag===tag);
     const list=items.filter(item=>(!tag || item.tag===tag) &&
-      (item.title+' #'+item.tag+' '+item.description).toLowerCase().includes(text));
+      (item.title+' #'+item.tag+' '+(item.summary||'')+' '+item.description).toLowerCase().includes(text));
     $('#count').textContent=list.length+' / '+items.length;
     const search=new URLSearchParams();
     if (tag) search.set('tag',tag);
@@ -73,7 +73,7 @@ function gallery(item) {
   function select(i) {
     index=(i+item.photos.length)%item.photos.length;
     image.src=item.photos[index];
-    image.classList.toggle('photo',image.src.includes('/media/'));
+    image.classList.toggle('photo',image.src.includes('/media/') || image.src.includes('/api/media?'));
     [...thumbs.children].forEach((btn,n)=>btn.setAttribute('aria-pressed',n===index));
     if (dialog.open && dialog.classList.contains('viewer')) {
       content.querySelector('img').src=image.src;
@@ -114,6 +114,40 @@ function gallery(item) {
   }
   return frame;
 }
+function accessButton(label,cls,url,filename='') {
+  const button=element('button',cls,label);
+  button.type='button';
+  button.setAttribute('aria-haspopup','dialog');
+  button.setAttribute('aria-controls','access');
+  button.onclick=()=>{
+    const modal=$('#access');
+    const accept=$('#rules-accept');
+    const target=new URL(url,location.href);
+    $('#rules-target').textContent=filename||target.hostname;
+    accept.textContent=filename?'Принимаю и скачиваю ↓':'Принимаю и открываю ↗';
+    $('#rules-close').onclick=$('#rules-cancel').onclick=()=>modal.close();
+    accept.onclick=()=>{
+      if(!modal.open)return;
+      modal.close();
+      const link=document.createElement('a');
+      if(filename) {
+        link.download=filename;
+        if(target.origin===location.origin && ['/api/download','/api/text'].includes(target.pathname))
+          target.searchParams.set('accepted','1');
+      } else {
+        link.target='_blank';
+        link.rel='noopener noreferrer';
+      }
+      link.href=target.href;
+      document.body.append(link);
+      link.click();
+      link.remove();
+    };
+    modal.showModal();
+    $('.rules-body').scrollTop=0;
+  };
+  return button;
+}
 function details(item) {
   const box=$('#detail');
   if (!item) {
@@ -125,28 +159,38 @@ function details(item) {
   const tag=element('a','chip','#'+item.tag);
   tag.href='catalog.html?tag='+item.tag;
   info.append(tag,element('h1','',item.title),element('p','copy',item.description));
-  if (item.pass) {
-    const line=element('div','password');
-    const copy=element('button','chip','Копировать');
-    copy.onclick=async()=>{
-      try { await navigator.clipboard.writeText(item.pass); copy.textContent='Скопировано'; }
-      catch { copy.textContent='Скопируй вручную'; }
-    };
-    line.append('Пароль архива',element('code','',item.pass),copy);
+  if(item.guide && item.documentation){
+    const doc=accessButton('Документация · '+new URL(item.documentation).hostname+' ↗','chip',item.documentation);
+    const line=element('div','doc-link');
+    line.append(doc);
     info.append(line);
   }
-  if (item.link) {
-    const button=element('a','pill primary',item.local?'Скачать ↓':'Сайт разработчика ↗');
-    button.href=item.link;
-    if (item.local) button.download=item.link;
-    else { button.target='_blank'; button.rel='noopener noreferrer'; }
-    info.append(button);
-    if (item.local) info.append(element('span','size',new Intl.NumberFormat('ru-RU').format(item.size)+' Б'));
+  for(const file of [item,item.supplement].filter(Boolean)){
+    if(file!==item)info.append(element('p','','Памятка по защите · '+file.downloadName));
+    if (file.pass) {
+      const line=element('div','password');
+      const copy=element('button','chip','Копировать');
+      copy.onclick=async()=>{
+        try { await navigator.clipboard.writeText(file.pass); copy.textContent='Скопировано'; }
+        catch { copy.textContent='Скопируй вручную'; }
+      };
+      line.append('Пароль архива',element('code','',file.pass),copy);
+      info.append(line);
+    }
+    if (file.link) {
+      const filename=file.local?(file.downloadName || (file.link.startsWith('/api/text?')?'notes.txt':file.link)):'';
+      const label=file.local?(file.guide?'Скачать памятку ↓':'Скачать ↓'):'Сайт разработчика ↗';
+      const button=accessButton(label,'pill primary',file.link,filename);
+      if(file.local)button.dataset.download='true';
+      info.append(button);
+      if (file.local) info.append(element('span','size',new Intl.NumberFormat('ru-RU').format(file.size)+' Б'));
+    }
   }
   const grid=element('div','material');
   grid.append(gallery(item),info);
   const area=element('section','discussion');
   box.replaceChildren(grid,area);
+  if(params.get('access')==='file')info.querySelector('[data-download]')?.click();
   discussion(area,item.id).catch(e=>{area.textContent=e.message;});
 }
 
@@ -168,7 +212,15 @@ async function discussion(area,item) {
     } catch (e) { notice.textContent=e.message; }
     finally { busy=false; }
   }
-  if (account?.user) {
+  if (account?.user?.admin) {
+    const edit=element('a','chip','Редактировать →');
+    edit.href='admin.html?edit='+encodeURIComponent(item);
+    $('.description').prepend(edit);
+  }
+  if (account?.user?.commentBan) {
+    const until=account.user.commentBan;
+    editor.append(element('p','',until===-1?'Владелец ограничил доступ к комментариям.':'Комментарии недоступны до '+new Date(until).toLocaleString('ru-RU')+'.'));
+  } else if (account?.user) {
     editor.innerHTML='<form><textarea maxlength="1500" rows="3" placeholder="Написать комментарий" aria-label="Комментарий" required></textarea><div class="row"><span></span><button class="pill primary">Отправить ↑</button></div></form>';
     editor.querySelector('span').textContent=account.user.name;
     editor.querySelector('form').onsubmit=event=>{
@@ -198,9 +250,14 @@ async function discussion(area,item) {
       const block=element('div','comment');
       const head=element('div','byline');
       head.append(element('b','',c.name),element('time','',new Date(c.created).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})));
-      if (c.mine) {
+      if(account?.user?.admin && c.author && !c.mine) {
+        const profile=element('a','chip','Модерация');
+        profile.href='admin.html?user='+encodeURIComponent(c.author);
+        head.append(profile);
+      }
+      if (c.mine || account?.user?.admin) {
         const remove=element('button','','Удалить');
-        remove.onclick=()=>{ if (confirm('Удалить свой комментарий?')) submit('delete',{id:c.id}); };
+        remove.onclick=()=>{ if (confirm('Удалить этот комментарий?')) submit('delete',{id:c.id}); };
         head.append(remove);
       }
       block.append(head,element('p','copy',c.body));
@@ -222,4 +279,4 @@ api('/api/catalog').then(({items,categories})=>{
   if (page==='index') cards(items.slice(0,3));
   if (page==='catalog') catalog(items,categories);
   if (page==='file') details(items.find(i=>i.id===params.get('id')));
-}).catch(()=>{ ($('#files')||$('#detail')).textContent='Не удалось открыть каталог. Проверь запуск сервера.'; });
+}).catch(()=>{ ($('#files')||$('#detail')).textContent='Не удалось открыть каталог. Обнови страницу.'; });

@@ -1,7 +1,18 @@
 {
-  "name":"darkcoresquad",
-  "version":"2.0.0",
-  "private":true,
-  "engines":{"node":">=24"},
-  "scripts":{"start":"node server.mjs","check":"node --check server.mjs && node --check materials.mjs && node --check app.js && node --check catalog.js && node materials.mjs"}
+  "name": "darkcoresquad",
+  "version": "2.0.0",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check api/community.js && node --check admin.js && node --check build.mjs && node --check server.mjs && node --check materials.mjs && node --check app.js && node --check catalog.js && node materials.mjs",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "3.0.0",
+    "sharp": "0.35.6"
+  },
+  "type": "module"
 }

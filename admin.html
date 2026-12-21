@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Панель владельца · DARKCORESQUAD</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="config.js"></script>
+<script defer src="app.js"></script>
+<script defer src="admin.js"></script>
+</head>
+<body id="top" data-page="admin">
+<main>
+<section class="inner studio">
+<a href="catalog.html" class="back">← Каталог</a>
+<div class="studio-head">
+<div><aside>DARKCORE / УПРАВЛЕНИЕ</aside><h2>Панель владельца</h2></div>
+<button class="pill primary" id="create" hidden>＋ Новый материал</button>
+</div>
+<p id="gate" role="status">Проверяем права…</p>
+<button class="pill primary account" id="signin" hidden>Войти через Discord</button>
+<section id="dashboard" hidden>
+<div class="tabs">
+<button data-tab="posts" aria-pressed="true">Материалы</button>
+<button data-tab="people" aria-pressed="false">Пользователи</button>
+<button data-tab="code" aria-pressed="false">Код</button>
+</div>
+<section id="source-code" hidden>
+<h3>Код сайта</h3>
+<p>Для редактирования нужен вход в GitHub с правом записи. Сохрани изменения через Commit changes в ветке main или открой запрос на слияние.</p>
+<div class="controls">
+<a class="chip bright" href="https://github.dev/nyfybod/DARKCORESQUAD" target="_blank" rel="noopener noreferrer">Открыть весь проект ↗</a>
+<a class="chip" href="https://github.com/nyfybod/DARKCORESQUAD/commits/main/" target="_blank" rel="noopener noreferrer">История</a>
+<a class="chip" href="https://vercel.com/nyfybod/darkcoresquad/deployments" target="_blank" rel="noopener noreferrer">Сборки Vercel</a>
+</div>
+<div id="code-files"></div>
+</section>
+<div id="listing">
+<div class="lookup">
+<input type="search" id="lookup" autocomplete="off" aria-label="Поиск">
+<button class="chip" id="banned" aria-pressed="false" hidden>Только с баном</button>
+</div>
+<div class="row"><span id="matches"></span><button id="refresh">Обновить ↻</button></div>
+<p id="status" role="status"></p>
+<div id="records"></div>
+</div>
+</section>
+<form id="publish" hidden>
+<fieldset>
+<div class="row"><h3 id="mode">Новый материал</h3><button type="button" class="chip" id="cancel">К списку ↗</button></div>
+<label>Название<input name="title" maxlength="160" required placeholder="Как называется материал?"></label>
+<label>Категория<select name="tag"><option>TOOLS</option><option>OTHER</option><option>RAT</option><option>STEALER</option></select></label>
+<label>Краткое описание<textarea name="summary" rows="2" maxlength="220" required placeholder="Для превью в каталоге"></textarea></label>
+<label>Полное описание<textarea name="description" rows="6" required maxlength="8000" placeholder="Текст материала без внешних ссылок"></textarea></label>
+<div class="attachment" id="guide-options" hidden>
+<label>Документация · HTTPS<input id="doc-url" type="url" maxlength="600" placeholder="https://attack.mitre.org/techniques/T1219/"></label>
+<p>Прямая ссылка на статью MITRE ATT&amp;CK, Microsoft Learn Security, OWASP, CISA или NIST CSRC. Убери параметры после знака вопроса.</p>
+<label id="guide-choice">Архив с памяткой по защите<select id="guide-zip"><option value="">Не добавлять</option><option value="yes">Добавить памятку и пароль</option></select></label>
+<label id="guide-password">Пароль архива<input readonly id="guide-pass"></label>
+<p id="guide-hint"></p>
+</div>
+<div class="attachment">
+<div id="old-file" hidden>
+<div class="row"><span id="attachment-name"></span><button class="chip" id="detach" type="button">Убрать файл</button></div>
+</div>
+<label id="note-label">Загрузить TXT · UTF-8, до 50 КБ<input id="note" type="file" accept=".txt,text/plain"></label>
+<label id="inline-label">Текст вложения<textarea rows="4" id="note-body" maxlength="50000" placeholder="Можно написать или изменить текст здесь"></textarea></label>
+</div>
+<label>Фото · до 9 шт.<input type="file" multiple id="extras" accept="image/jpeg,image/png,image/webp"></label>
+<p>Первое изображение — обложка. Выбери другое фото, чтобы сделать его главным. Поддерживаются PNG, JPEG и WebP до 3 МБ каждое.</p>
+<div id="preview"></div>
+<p>В разделах RAT и STEALER публикуются памятки по защите. После сохранения текст и фотографии будут доступны всем.</p>
+<button class="pill primary" id="submit-post" type="submit">Опубликовать ↑</button>
+</fieldset>
+<p id="report" role="status"></p>
+</form>
+</section>
+</main></body></html>

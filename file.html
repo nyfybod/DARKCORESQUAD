@@ -17,5 +17,32 @@
   <div id="detail" aria-live="polite">Загрузка…</div>
 </section>
 </main>
+<dialog id="access" aria-labelledby="access-title">
+  <div class="rules-head">
+    <h2 id="access-title">Правила доступа</h2>
+    <button type="button" aria-label="Закрыть правила" id="rules-close">×</button>
+  </div>
+  <div class="rules-body" tabindex="0" autofocus role="region" aria-label="Условия доступа">
+    <h3><span>01</span> Ответственность за контент</h3>
+    <ul>
+      <li>Весь контент носит исключительно познавательный характер. Материалы и документация предоставлены для анализа и ознакомления.</li>
+      <li>Авторы сообщества не несут ответственности за действия пользователей, которые используют материалы сообщества в своих целях.</li>
+      <li>Нажимая «Принимаю», вы соглашаетесь с правилами доступа и берёте на себя ответственность за использование материалов, в том числе за действия с содержимым архивов.</li>
+    </ul>
+    <h3><span>02</span> Использование ПО</h3>
+    <ul>
+      <li>Перед запуском программного обеспечения проявляйте особую осторожность. Проверяйте источник и содержимое файлов.</li>
+      <li>Для защиты рабочей станции от возможного заражения используйте изолированную виртуальную машину или песочницу.</li>
+      <li>Все действия вы выполняете на свой страх и риск.</li>
+    </ul>
+  </div>
+  <div class="rules-bottom">
+    <div id="rules-target"></div>
+    <div class="rules-actions">
+      <button type="button" id="rules-cancel">Отмена</button>
+      <button type="button" id="rules-accept">Принимаю</button>
+    </div>
+  </div>
+</dialog>
 </body>
 </html>

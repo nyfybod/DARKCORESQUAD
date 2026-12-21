@@ -15,7 +15,7 @@ document.body.insertAdjacentHTML('beforeend', `<footer>DARKCORESQUAD <a class="o
 <button id="chat" aria-label="Помощь"><svg viewBox="0 0 24 24"><path d="M6 19 2 21l1.5-5C-3 1 22-1 22 12q-1 11-16 7Z"/></svg></button>
 <dialog><button id="close" aria-label="Закрыть">×</button><div id="content"></div></dialog>
 `);
-const dialog = $('dialog');
+const dialog = $('#close').closest('dialog');
 const menu = $('#menu');
 const content = $('#content');
 
@@ -157,6 +157,11 @@ function element(tag,cls,text) {
 }
 const identity=api('/api/me').then(account=>{
   if (account.user) {
+    if (account.user.admin) {
+      const upload=element('a','','Панель владельца');
+      upload.href='admin.html';
+      $('#dropdown').prepend(upload);
+    }
     document.querySelectorAll('.account').forEach(button=>{
       button.textContent=account.user.name;
       button.title='Аккаунт Discord';
@@ -167,9 +172,14 @@ const identity=api('/api/me').then(account=>{
 
 async function accountMenu() {
   const account=await identity;
-  if (!account) return popup('Ошибка соединения','Открой сайт через локальный сервер.');
+  if (!account) return popup('Ошибка соединения','Проверь соединение и обнови страницу.');
   if (account.user) {
     popup(account.user.name,'Вход через Discord');
+    if (account.user.admin) {
+      const add=element('a','','Панель владельца →');
+      add.href='admin.html';
+      content.append(add);
+    }
     const logout=element('button','','Выйти');
     logout.onclick=async()=>{
       try { await api('/api/logout',{}); location.reload(); }
@@ -177,10 +187,10 @@ async function accountMenu() {
     };
     content.append(logout);
   } else if (account.configured) {
-    const item=page==='file'?new URLSearchParams(location.search).get('id'):'';
+    const item=page==='admin'?'admin':page==='file'?new URLSearchParams(location.search).get('id'):'';
     location.assign('/auth/discord?item='+encodeURIComponent(item || ''));
   } else {
-    popup('Вход через Discord','Вход ещё не подключён. Владельцу нужно настроить приложение Discord в .env и перезапустить сервер.');
+    popup('Вход через Discord','Вход через Discord пока не подключён. Каталог доступен без регистрации.');
   }
 }
 document.querySelectorAll('.account').forEach(button=>button.onclick=accountMenu);

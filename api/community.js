@@ -200,19 +200,9 @@ function setGuideOptions(item,body) {
   requireThat(typeof raw==='string' && raw.length<=600,400,'Проверь ссылку на документацию.');
   const url=raw.trim();
   if(url) {
-    const allowed=[
-      /^https:\/\/attack\.mitre\.org\/(?:techniques|mitigations|tactics|software|groups|datasources)\/[a-zA-Z0-9/-]+$/,
-      /^https:\/\/learn\.microsoft\.com\/(?:[a-z]{2}-[a-z]{2}\/)?(?:defender|security|windows\/security|entra)\/[a-z0-9_/-]+$/i,
-      /^https:\/\/(?:cheatsheetseries\.owasp\.org\/cheatsheets\/[a-zA-Z0-9_-]+\.html|owasp\.org\/www-project-[a-zA-Z0-9_-]+\/?)$/,
-      /^https:\/\/www\.cisa\.gov\/(?:news-events|resources-tools)\/[a-z0-9/-]+$/,
-      /^https:\/\/(?:www\.)?mediafire\.com\/file\/[a-zA-Z0-9]+\/[a-zA-Z0-9_-]+(?:\/file)?$/i,
-      /^https:\/\/csrc\.nist\.gov\/(?:pubs|glossary)\/[a-zA-Z0-9_/-]+$/,
-      /^https:\/\/(?:www\.)?mega\.nz\/(?:file|folder)\/[a-zA-Z0-9_-]+$/i,
-      /^https:\/\/(?:www\.)?mega\.nz\/#![a-zA-Z0-9_-]+$/i
-    ];
-    requireThat(!/[\s\\]/.test(url) && allowed.some(re=>re.test(url.split('#')[0])) &&
-      /^[-a-zA-Z0-9_:.]*$/.test(url.includes('#')?url.slice(url.indexOf('#')+1):''),
-      400,'Укажи прямую HTTPS-ссылку на статью из поддерживаемого раздела без параметров.');
+    requireThat(/^https:\/\/[^\s\\]+$/i.test(url) &&
+      !/^(?:javascript|data|vbscript):/i.test(url),
+      400,'Укажи корректную HTTPS-ссылку.');
   }
   item.documentation=url;
   item.includeGuide=item.guide && (body.includeGuide??item.includeGuide)===true;
@@ -407,15 +397,3 @@ async function handle(req,res) {
   if(op==='comment') {
     const member=await remember(user);
     requireThat(!banned(member),403,'Возможность комментировать ограничена владельцем.');
-  }
-  const key=discussionPath(item);
-  const data=post?await update(key,empty,d=>interact(d,op,user,body)):(await load(key)).value||empty();
-  return res.json(view(data,user,Number(q.before||Number.MAX_SAFE_INTEGER)));
-}
-export default async function handler(req,res) {
-  try {await handle(req,res);}
-  catch(e) {
-    if(!e.publicMessage) console.error('Community API',e.name,e.code);
-    res.status(e.publicMessage?e.status:500).json({error:e.publicMessage||'Не удалось обработать запрос.'});
-  }
-}

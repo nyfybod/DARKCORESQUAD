@@ -7,8 +7,8 @@
   },
   "scripts": {
     "start": "node server.mjs",
-    "check": "node --check api/community.js && node --check admin.js && node --check build.mjs && node --check server.mjs && node --check materials.mjs && node --check app.js && node --check catalog.js && node materials.mjs",
-    "build": "node build.mjs"
+    "check": "node --check api/community.js && node --check admin.js && node --check build.mjs && node --check server.mjs && node --check materials.mjs && node --check app.js && node --check config.js && node --check catalog.js && node materials.mjs",
+    "build": "npm run check && node build.mjs"
   },
   "dependencies": {
     "@vercel/blob": "3.0.0",
